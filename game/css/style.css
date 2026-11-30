@@ -1,0 +1,63 @@
+/* Ember Isle — HUD and screens in the same hand-painted palette as the world. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #0c1a14; }
+#stage { position: fixed; inset: 0; display: flex; align-items: center; justify-content: center; }
+#game { width: min(100vw, 177.78vh); height: min(100vh, 56.25vw); display: block; touch-action: none; background: #1d4e2e; }
+.hidden { display: none !important; }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+#hud { position: absolute; inset: 0; pointer-events: none; font-family: "Trebuchet MS", Verdana, sans-serif; color: #fff8e7; }
+#hud-top { position: absolute; top: 10px; left: 12px; right: 12px; display: flex; gap: 14px; align-items: flex-start; }
+.bars { background: rgba(12, 26, 20, 0.72); border: 2px solid #d8a24a; border-radius: 10px; padding: 8px 12px; min-width: 300px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin: 4px 0; }
+.bar-label { width: 74px; font-size: 13px; font-weight: bold; text-shadow: 0 1px 2px #000; }
+.bar { flex: 1; height: 14px; background: rgba(0, 0, 0, 0.55); border-radius: 7px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.35); }
+.fill { height: 100%; border-radius: 7px; transition: width 0.25s ease; }
+.fill.health { background: linear-gradient(90deg, #e23b3b, #ff7a5c); }
+.fill.hunger { background: linear-gradient(90deg, #e8912d, #ffc46b); }
+.bar-num { width: 28px; text-align: right; font-size: 13px; font-weight: bold; text-shadow: 0 1px 2px #000; }
+
+#clock-box { background: rgba(12, 26, 20, 0.72); border: 2px solid #d8a24a; border-radius: 10px; padding: 6px 12px; display: flex; gap: 10px; align-items: center; }
+#clock-face { position: relative; width: 44px; height: 44px; border-radius: 50%; background: linear-gradient(#7ec8f7, #f7d774); border: 2px solid #fff8e7; overflow: hidden; }
+#clock-face.night { background: linear-gradient(#0b1030, #2b3a6b); }
+#clock-sun { position: absolute; left: 50%; top: 50%; width: 14px; height: 14px; margin: -7px 0 0 -7px; border-radius: 50%; background: #ffd94d; box-shadow: 0 0 10px 3px rgba(255, 217, 77, 0.8); }
+#clock-face.night #clock-sun { background: #e8ecff; box-shadow: 0 0 10px 3px rgba(200, 210, 255, 0.8); }
+#clock-hand { position: absolute; left: 50%; top: 50%; width: 2px; height: 19px; background: #fff8e7; transform-origin: 50% 0; }
+#clock-text { display: flex; flex-direction: column; }
+#day-label { font-size: 17px; font-weight: bold; text-shadow: 0 1px 2px #000; }
+#phase-label { font-size: 13px; color: #ffd98a; }
+
+#weather-box { margin-left: auto; background: rgba(12, 26, 20, 0.72); border: 2px solid #d8a24a; border-radius: 10px; padding: 10px 14px; font-size: 15px; font-weight: bold; text-shadow: 0 1px 2px #000; }
+#weather-icon { margin-right: 6px; }
+
+#hud-inventory { position: absolute; top: 78px; left: 50%; transform: translateX(-50%); display: flex; gap: 8px; }
+.inv-chip { background: rgba(12, 26, 20, 0.78); border: 2px solid #d8a24a; border-radius: 9px; padding: 6px 10px; font-size: 14px; font-weight: bold; text-shadow: 0 1px 2px #000; white-space: nowrap; }
+.inv-chip.zero { opacity: 0.45; }
+.inv-chip .count { color: #ffd94d; }
+
+#hud-craft { position: absolute; right: 12px; bottom: 12px; width: 268px; background: rgba(12, 26, 20, 0.78); border: 2px solid #d8a24a; border-radius: 10px; padding: 8px 10px; font-size: 13px; }
+.craft-title { font-weight: bold; color: #ffd98a; margin-bottom: 5px; text-shadow: 0 1px 2px #000; }
+.craft-row { display: flex; justify-content: space-between; gap: 6px; padding: 3px 2px; border-top: 1px solid rgba(255, 255, 255, 0.12); }
+.craft-row .key { display: inline-block; background: #d8a24a; color: #241a08; border-radius: 4px; padding: 0 6px; font-weight: bold; margin-right: 4px; }
+.craft-row .cost { color: #cfe3b8; }
+.craft-row.cant { opacity: 0.55; }
+.craft-row.can { color: #fff8e7; }
+.craft-row.can .cost { color: #ffd94d; font-weight: bold; }
+
+#hud-controls { position: absolute; left: 12px; bottom: 12px; background: rgba(12, 26, 20, 0.66); border: 1px solid rgba(216, 162, 74, 0.7); border-radius: 9px; padding: 7px 11px; font-size: 12.5px; line-height: 1.55; text-shadow: 0 1px 2px #000; }
+
+#toast { position: absolute; left: 50%; top: 96px; transform: translateX(-50%); background: rgba(12, 26, 20, 0.85); border: 2px solid #d8a24a; border-radius: 9px; padding: 7px 16px; font-size: 15px; font-weight: bold; text-shadow: 0 1px 2px #000; opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+#toast.show { opacity: 1; }
+#warn { position: absolute; left: 50%; top: 150px; transform: translateX(-50%); font-size: 19px; font-weight: bold; color: #ff5d4d; text-shadow: 0 2px 4px #000, 0 0 14px rgba(255, 60, 40, 0.7); opacity: 0; transition: opacity 0.3s; white-space: nowrap; }
+#warn.show { opacity: 1; }
+
+#title-screen, #gameover-screen { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background: rgba(6, 14, 10, 0.55); z-index: 5; font-family: "Trebuchet MS", Verdana, sans-serif; }
+.panel { max-width: 620px; margin: 16px; background: linear-gradient(160deg, rgba(28, 52, 34, 0.96), rgba(12, 26, 20, 0.96)); border: 3px solid #d8a24a; border-radius: 16px; padding: 28px 34px; text-align: center; color: #fff8e7; box-shadow: 0 12px 50px rgba(0, 0, 0, 0.6); }
+.panel h1 { margin: 0 0 4px; font-size: 44px; letter-spacing: 3px; color: #ffd94d; text-shadow: 0 3px 0 #7a4a12, 0 6px 18px rgba(0, 0, 0, 0.7); }
+.panel .tagline { margin: 0 0 14px; font-size: 17px; font-style: italic; color: #ffd98a; }
+.panel .story { font-size: 15.5px; line-height: 1.6; text-align: left; }
+.panel .goal-line { margin: 14px 0; font-size: 14.5px; background: rgba(216, 162, 74, 0.18); border: 1px solid #d8a24a; border-radius: 8px; padding: 8px 10px; }
+.panel button { pointer-events: auto; cursor: pointer; font-family: inherit; font-size: 19px; font-weight: bold; color: #241a08; background: linear-gradient(#ffd94d, #e8912d); border: none; border-radius: 10px; padding: 12px 30px; margin-top: 8px; box-shadow: 0 4px 0 #7a4a12; }
+.panel button:hover { filter: brightness(1.08); }
+.panel button:active { transform: translateY(2px); box-shadow: 0 2px 0 #7a4a12; }
+.controls-hint { margin: 14px 0 0; font-size: 13px; color: #cfe3b8; }
+#gameover-stats { font-size: 17px; line-height: 1.7; }
