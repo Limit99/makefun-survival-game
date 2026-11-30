@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ember Isle — Survive the Night</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+<div id="stage">
+  <canvas id="game" width="1280" height="720" aria-label="Ember Isle: a survival game. Gather wood, stone and berries, craft a campfire and a spear, and survive the nights."></canvas>
+
+  <div id="hud" class="hidden">
+    <div id="hud-top">
+      <div class="bars">
+        <div class="bar-row"><span class="bar-label">❤ Health</span><div class="bar"><div id="health-fill" class="fill health"></div></div><span id="health-num" class="bar-num">100</span></div>
+        <div class="bar-row"><span class="bar-label">🍖 Hunger</span><div class="bar"><div id="hunger-fill" class="fill hunger"></div></div><span id="hunger-num" class="bar-num">100</span></div>
+      </div>
+      <div id="clock-box">
+        <div id="clock-face"><div id="clock-sun"></div><div id="clock-hand"></div></div>
+        <div id="clock-text"><span id="day-label">Day 1</span><span id="phase-label">Morning</span></div>
+      </div>
+      <div id="weather-box"><span id="weather-icon">☀️</span><span id="weather-label">Clear</span></div>
+    </div>
+
+    <div id="hud-inventory"></div>
+
+    <div id="hud-craft">
+      <div class="craft-title">Craft — press 1–5</div>
+      <div id="craft-list"></div>
+    </div>
+
+    <div id="hud-controls">
+      <b>Move</b> WASD / Arrows &nbsp;·&nbsp; <b>Gather / Chop</b> E or Click &nbsp;·&nbsp; <b>Attack</b> Space / Click wolf<br>
+      <b>Eat berry</b> Q &nbsp;·&nbsp; <b>Cook meat</b> near fire: C &nbsp;·&nbsp; <b>Sleep</b> near shelter: Z &nbsp;·&nbsp; <b>Pause</b> P &nbsp;·&nbsp; <b>Sound</b> M
+    </div>
+
+    <div id="toast"></div>
+    <div id="warn"></div>
+  </div>
+
+  <div id="title-screen">
+    <div class="panel">
+      <h1>🔥 EMBER ISLE</h1>
+      <p class="tagline">Shipwrecked. Alone. The nights here bite.</p>
+      <p class="story">You washed up on Ember Isle with nothing but the clothes on your back.
+      Gather <b>wood</b>, <b>stone</b> and <b>berries</b>. Craft a <b>campfire</b> to cook and keep the
+      <b>dusk wolves</b> at bay, a <b>shelter</b> to sleep through the night, and a <b>spear</b> to hunt
+      the isle hares — and to defend yourself. Eat before hunger eats you.</p>
+      <div class="goal-line">🏆 Survive as many days as you can. Each dawn, the wolves grow bolder.</div>
+      <button id="start-button">▶ &nbsp;Begin — Day 1</button>
+      <p class="controls-hint">WASD / Arrows to move · E or Click to gather · Space to attack · 1–5 to craft · Q to eat</p>
+    </div>
+  </div>
+
+  <div id="gameover-screen" class="hidden">
+    <div class="panel">
+      <h1 id="gameover-title">🌙 The isle claims another</h1>
+      <p id="gameover-stats"></p>
+      <button id="restart-button">↻ &nbsp;Wash up again</button>
+    </div>
+  </div>
+
+  <p id="status" role="status" aria-live="polite"></p>
+</div>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>
